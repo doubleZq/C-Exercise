@@ -1,5 +1,5 @@
 #include <stdio.h>
-#define problem 2
+#define problem 4
 /*函数的值传递*/
 #if problem == 1
 int swap(int *a, int *b);
@@ -125,7 +125,7 @@ int main()
 {
     int a[] = {1, 1, 0, 0};
     size_t len = sizeof(a) / sizeof(*a);
-    const int *p = array_find(a, len, 3);
+    const int *p = array_find(a, len, 1);
     if (p != NULL)
     {
         printf("value = %d,local = %td\n", *p, p - a);
@@ -135,8 +135,8 @@ int main()
 }
 const int *array_find(const int *a, size_t len, int target)
 {
-    const int *p;
-    if ((a == NULL) && (len == 0))
+    const int *p = a;
+    if ((a == NULL) || (len == 0))
         return NULL;
     while (p < a + len && *p != target)
         p++;
