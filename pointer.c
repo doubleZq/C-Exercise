@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#define problem 5
+#define problem 6
 /*函数的值传递*/
 #if problem == 1
 int swap(int *a, int *b);
@@ -148,7 +148,7 @@ const int *array_find(const int *a, size_t len, int target)
         return NULL;
 }
 #endif
-/**/
+/*简单无需多言*/
 #if problem == 5
 size_t my_strlen(const char *s);
 int main()
@@ -176,5 +176,26 @@ size_t my_strlen(const char *s)
     }
     return s - p;
 #endif
+}
+#endif
+#if problem == 6
+char *my_strcpy(char *b, const char *a);
+int main()
+{
+    char a[] = "abcd";
+    char b[10] = "123";
+    printf("%s\n", b);
+    char *p = my_strcpy(b, a);
+    printf("%s\n", b);
+}
+char *my_strcpy(char *b, const char *a)
+{
+    while (*a != '\0')
+    {
+        *b = *a;
+        a++;
+        b++;
+    }
+    return b;
 }
 #endif
