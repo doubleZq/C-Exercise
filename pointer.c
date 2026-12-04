@@ -1,11 +1,13 @@
 #include <stdio.h>
-#define problem 4
+#define problem 2
+/*函数的值传递*/
 #if problem == 1
 int swap(int *a, int *b);
 int main(void)
 {
     int x = 5, y = 4;
     int flag = swap(&x, &y);
+    // int flag = swap(NULL, &y);
     if (flag == 0)
     {
         printf("x=%d\n", x);
@@ -16,15 +18,12 @@ int main(void)
 }
 int swap(int *a, int *b)
 {
-    if ((a != NULL) && (b != NULL))
-    {
-        int t = *a;
-        *a = *b;
-        *b = t;
-        return 0;
-    }
-    else
-        return 1;
+    if ((a == NULL) || (b == NULL))
+        return -1;
+    int t = *a;
+    *a = *b;
+    *b = t;
+    return 0;
 }
 #endif
 /*指针遍历数组*/
@@ -32,9 +31,10 @@ int swap(int *a, int *b)
 int array_sum(const int *arr, size_t len, int *sum);
 int main(void)
 {
-    int a[] = {1, -1, 2};
+    int a[] = {1, -1, 2, 2};
     int s;
-    int flag = array_sum(a, sizeof(a) / sizeof(a[0]), NULL);
+    // int flag = array_sum(a, sizeof(a) / sizeof(a[0]), NULL);
+    int flag = array_sum(a, sizeof(a) / sizeof(a[0]), &s);
     if (flag == 0)
     {
         printf("sum=%d", s);
@@ -44,17 +44,14 @@ int main(void)
 }
 int array_sum(const int *arr, size_t len, int *sum)
 {
-    if ((arr != NULL) && (sum != NULL) && (len != 0))
-    {
-        *sum = 0;
-        for (const int *p = arr; p < arr + len; p++)
-        {
-            *sum += *p;
-        }
-        return 0;
-    }
-    else
+    if ((arr == NULL) || (sum == NULL) || (len == 0))
         return -1;
+    *sum = 0;
+    for (const int *p = arr; p < arr + len; p++)
+    {
+        *sum += *p;
+    }
+    return 0;
 }
 #endif
 /*双指针算法*/
