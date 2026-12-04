@@ -1,5 +1,6 @@
 #include <stdio.h>
-#define problem 4
+#include <string.h>
+#define problem 5
 /*函数的值传递*/
 #if problem == 1
 int swap(int *a, int *b);
@@ -86,6 +87,7 @@ int array_reverse(int *a, size_t len)
     return 0;
 }
 #endif
+/*返回指针*/
 #if problem == 4
 /*version 1
 int array_find(const int *a, size_t len, int target);
@@ -144,5 +146,35 @@ const int *array_find(const int *a, size_t len, int target)
         return p;
     else
         return NULL;
+}
+#endif
+/**/
+#if problem == 5
+size_t my_strlen(const char *s);
+int main()
+{
+    char s[] = "abc\0def";
+    // printf("%d", strlen(s));
+    printf("length = %zu\n", my_strlen(s));
+}
+size_t my_strlen(const char *s)
+{
+#define version 'B'
+#if version == 'A'
+    size_t n = 0;
+    while (*s != '\0')
+    {
+        n++;
+        s++;
+    }
+    return n;
+#elif version == 'B'
+    const char *p = s;
+    while (*s != '\0')
+    {
+        s++;
+    }
+    return s - p;
+#endif
 }
 #endif
