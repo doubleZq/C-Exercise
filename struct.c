@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#define Q 2
+#define Q 3
 #if Q == 1
 typedef struct
 {
@@ -90,5 +90,74 @@ Student *create_students(size_t count)
     if ((p == NULL) || (count == 0))
         return NULL;
     return p;
+}
+#endif
+#if Q == 3
+typedef struct
+{
+    int id;
+    int score;
+} Student;
+Student *create_students(size_t count);
+int sort_students(Student *students, size_t count);
+int main()
+{
+    Student stu1 = {1001, 80};
+    Student stu2 = {1002, 111};
+    Student stu3 = {1003, 90};
+    Student stu4 = {1004, 93};
+    Student *stus = create_students(4);
+    if (stus == NULL)
+    {
+        printf("malloc failed\n");
+        return -1;
+    }
+    *stus = stu1;
+    *(stus + 1) = stu2;
+    *(stus + 2) = stu3;
+    *(stus + 3) = stu4;
+    int flag = sort_students(stus, 4);
+    if (flag == -1)
+    {
+        free(stus);
+        stus = NULL;
+        return -1;
+    }
+    for (Student *f = stus; f < stus + 4; f++)
+    {
+        printf("id:%d,score:%d\n", f->id, f->score);
+    }
+    free(stus);
+    stus = NULL;
+}
+Student *create_students(size_t count)
+{
+    if (count == 0)
+        return NULL;
+    Student *p = malloc(count * sizeof(*p));
+    if ((p == NULL))
+        return NULL;
+    return p;
+}
+int sort_students(Student *students, size_t count)
+{
+    Student t;
+    if ((students == NULL))
+        return -1;
+    if (count < 2)
+        return 0;
+    for (size_t i = 0; i < count - 1; i++)
+    {
+        for (Student *p = students; p < students + count - i - 1; p++)
+        {
+            if (p->score < (p + 1)->score)
+            {
+                t = *p;
+                *p = *(p + 1);
+                *(p + 1) = t;
+            }
+        }
+    }
+    return 0;
 }
 #endif
