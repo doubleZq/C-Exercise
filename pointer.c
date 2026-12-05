@@ -179,23 +179,25 @@ size_t my_strlen(const char *s)
 }
 #endif
 #if problem == 6
-char *my_strcpy(char *b, const char *a);
+char *my_strcpy(char *dest, const char *src);
 int main()
 {
     char a[] = "abcd";
-    char b[10] = "123";
+    char b[5] = "123";
     printf("%s\n", b);
     char *p = my_strcpy(b, a);
-    printf("%s\n", b);
+    printf("%s\n", p);
 }
-char *my_strcpy(char *b, const char *a)
+char *my_strcpy(char *dest, const char *src)
 {
-    while (*a != '\0')
+    char *start = dest;
+    while (*src != '\0')
     {
-        *b = *a;
-        a++;
-        b++;
+        *dest = *src;
+        dest++;
+        src++;
     }
-    return b;
+    *dest = '\0';
+    return start;
 }
 #endif
