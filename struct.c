@@ -1,5 +1,6 @@
 #include <stdio.h>
-#define Q 1
+#include <stdlib.h>
+#define Q 2
 #if Q == 1
 typedef struct
 {
@@ -17,7 +18,7 @@ int main()
     Student *q = find_top_student(stus, sizeof(stus) / sizeof(stus[0]));
     if (q != NULL)
     {
-        printf("%d,%d\n", q->id, ++q->score);
+        printf("%d,%d\n", q->id, q->score);
     }
 }
 Student *find_top_student(Student *students, size_t count)
@@ -31,5 +32,63 @@ Student *find_top_student(Student *students, size_t count)
             best = p;
     }
     return best;
+}
+#endif
+#if Q == 2
+typedef struct
+{
+    int id;
+    int score;
+} Student;
+Student *find_top_student(Student *students, size_t count);
+Student *create_students(size_t count);
+int main()
+{
+    Student stu1 = {1001, 80};
+    Student stu2 = {1002, 111};
+    Student stu3 = {1003, 90};
+    Student stu4 = {1004, 93};
+    Student *stus = create_students(4);
+    if (stus == NULL)
+    {
+        printf("malloc failed\n");
+        return -1;
+    }
+    *stus = stu1;
+    *(stus + 1) = stu2;
+    *(stus + 2) = stu3;
+    *(stus + 3) = stu4;
+    Student *q = find_top_student(stus, 4);
+    if (q != NULL)
+    {
+        printf("top1 id:%d,score:%d\n", q->id, q->score);
+        for (Student *f = stus; f < stus + 4; f++)
+        {
+            if (f != q)
+                printf("id:%d,score:%d\n", f->id, f->score);
+        }
+    }
+    free(stus);
+    stus = NULL;
+    q = NULL; // free后变为悬空指针，避免后面调用
+}
+Student *find_top_student(Student *students, size_t count)
+{
+    if ((students == NULL) || count == 0)
+        return NULL;
+    Student *best = students;
+    for (Student *p = students; p < students + count; p++)
+    {
+        if (p->score > best->score)
+            best = p;
+    }
+    return best;
+}
+Student *create_students(size_t count)
+{
+    Student *p = malloc(count * sizeof(*p));
+    if ((p == NULL) || (count == 0))
+        return NULL;
+    return p;
 }
 #endif
