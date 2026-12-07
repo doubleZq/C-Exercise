@@ -25,9 +25,8 @@ int main()
     {
         printf("%d ", *p);
     }
-
-    free(arr);
     free(arr->data);
+    free(arr);
 }
 void Array_Init(DA *arr)
 {

@@ -8,11 +8,26 @@ typedef struct
 
 Student *create_students(size_t count);
 int add_student(Student **students, size_t *count, int id, int score);
-Student *find_student(Student *students, size_t count, int id);
-int update_score(Student *students, size_t count, int id, int new_score);
-int delete_student(Student **students, size_t *count, int id);
+// int add_student(Student **students, size_t *count, int id, int score);
+// Student *find_student(Student *students, size_t count, int id);
+// int update_score(Student *students, size_t count, int id, int new_score);
+// int delete_student(Student **students, size_t *count, int id);
 int main()
 {
+    size_t count = 1;
+    size_t capacity = 4;
+    Student *stus = create_students(count);
+    if (stus == NULL)
+    {
+        printf("malloc failed\n");
+        return -1;
+    }
+    add_student(&stus, &count, 1001, 100);
+    add_student(&stus, &count, 1002, 109);
+    add_student(&stus, &count, 1003, 130);
+    printf("stu1:id = %d,score = %d\n", stus->id, stus->score);
+    printf("stu2:id = %d,score = %d\n", (stus + 1)->id, (stus + 1)->score);
+    printf("stu3:id = %d,score = %d\n", (stus + 2)->id, (stus + 2)->score);
 }
 
 Student *create_students(size_t count)
@@ -26,4 +41,16 @@ Student *create_students(size_t count)
 }
 int add_student(Student **students, size_t *count, int id, int score)
 {
+    if (students == NULL || count == NULL)
+        return -1;
+    size_t new_count = *count + 1;
+    Student *p = realloc(*students, new_count * sizeof(*p));
+    if (p == NULL)
+        return -1;
+    *students = p;
+    // 使用二级指针是因为realloc可能指向一块新的heap，因此需要修改结构体变量的地址
+    (p + *count - 1)->id = id;
+    (p + *count - 1)->score = score;
+    *count = new_count;
+    return 0;
 }
