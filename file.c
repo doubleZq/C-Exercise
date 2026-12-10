@@ -6,6 +6,7 @@ typedef struct
     int score;
 } Student;
 #if stage == 1
+int main()
 {
     FILE *fp = fopen("students.txt", "w");
     if (fp == NULL)
@@ -55,13 +56,18 @@ int main()
         printf("open failed\n");
         return -1;
     }
-    Student loaded[3];
-    size_t n_r = fread(loaded, sizeof(stus[0]), 3, fp);
+    Student loaded;
+    if (fseek(fp, 1 * count, SEEK_SET) != 0)
+        return -1;
+    size_t n_r = fread(&loaded, sizeof(stus[0]), 1, fp);
+    if (n_r != 0)
+        printf("id =%d, score = %d\n", loaded.id, loaded.score);
+
     if (fclose(fp) == EOF || n_r != count)
         return -1;
-    for (int i = 0; i < sizeof(stus) / sizeof(stus[0]); i++)
-    {
-        printf("id =%d, score = %d\n", loaded[i].id, loaded[i].score);
-    }
+    // for (int i = 0; i < sizeof(stus) / sizeof(stus[0]); i++)
+    // {
+    //     printf("id =%d, score = %d\n", loaded[i].id, loaded[i].score);
+    // }
 }
 #endif
