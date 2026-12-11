@@ -37,37 +37,43 @@ int main()
     Student stus[] = {
         {1001, 90},
         {1002, 85},
-        {1003, 95}};
+        {1003, 95},
+        {1004, 88},
+        {1005, 92}};
     size_t count = sizeof(stus) / sizeof(stus[0]);
-
-    FILE *fp = fopen("students.dat", "wb");
+    Student stus_new[count];
+    FILE *fp = fopen("students.dat", "r+b");
     if (fp == NULL)
     {
         printf("open failed\n");
         return -1;
     }
-    size_t n_w = fwrite(stus, sizeof(stus[0]), 3, fp);
-    if (fclose(fp) == EOF || n_w != count)
-        return -1;
-
-    fp = fopen("students.dat", "rb");
-    if (fp == NULL)
-    {
-        printf("open failed\n");
-        return -1;
-    }
+    if (fwrite(stus, sizeof(Student), count, fp) != count)
+        goto cleanup;
     Student loaded;
-    if (fseek(fp, 1 * count, SEEK_SET) != 0)
+    long offset = 1L * sizeof(loaded);
+    if (fseek(fp, offset, SEEK_SET) != 0)
+        goto cleanup;
+    if (fread(&loaded, sizeof(loaded), 1, fp) != 1)
+        goto cleanup;
+    loaded.score = 100;
+    if (fseek(fp, offset, SEEK_SET) != 0)
+        goto cleanup;
+    if (fwrite(&loaded, sizeof(loaded), 1, fp) != 1)
+        goto cleanup;
+    if (fseek(fp, 0, SEEK_SET) != 0)
+        goto cleanup; // 此时要把指针归位
+    if (fread(stus_new, sizeof(Student), count, fp) != count)
+        goto cleanup;
+    for (int i = 0; i < count; i++)
+    {
+        printf("id =%d, score = %d\n", stus_new[i].id, stus_new[i].score);
+    }
+cleanup:
+    if (fclose(fp) == EOF)
+    {
+        printf("close failed\n");
         return -1;
-    size_t n_r = fread(&loaded, sizeof(stus[0]), 1, fp);
-    if (n_r != 0)
-        printf("id =%d, score = %d\n", loaded.id, loaded.score);
-
-    if (fclose(fp) == EOF || n_r != count)
-        return -1;
-    // for (int i = 0; i < sizeof(stus) / sizeof(stus[0]); i++)
-    // {
-    //     printf("id =%d, score = %d\n", loaded[i].id, loaded[i].score);
-    // }
+    }
 }
 #endif
